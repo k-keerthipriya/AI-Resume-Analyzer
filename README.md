@@ -1,27 +1,29 @@
+
 # AI-Powered Job Recommendation & Resume Analyzer
 
-A beginner-friendly Python application that extracts skills from a resume, compares the resume with sample job descriptions, and highlights matching and missing skills.
+A Python-based application that analyzes resumes, extracts technical skills, and recommends suitable job roles based on resume content and required skills.
 
 ## Features
 
 - Upload PDF, DOCX, or TXT resumes.
-- Extract readable text from the uploaded file.
-- Detect skills using a configurable keyword list.
-- Compare resume text with job descriptions using TF-IDF and cosine similarity.
-- Rank sample roles by text similarity.
-- Show matching skills and skills to develop.
+- Extract readable text from uploaded resumes.
+- Identify technical and professional skills.
+- Compare resumes with sample job descriptions.
+- Calculate keyword-based text similarity scores.
+- Rank job roles based on matching scores.
+- Display matching skills and missing skills.
 - Interactive Streamlit dashboard.
 
-## Tech stack
+## Tech Stack
 
 - Python
 - Streamlit
-- Scikit-learn (TF-IDF and cosine similarity)
 - Pandas
+- Regular Expressions
 - PyPDF
 - python-docx
 
-## Project structure
+## Project Structure
 
 ```text
 AI-Resume-Analyzer/
@@ -33,74 +35,92 @@ AI-Resume-Analyzer/
 ├── tests/
 │   └── test_analyzer.py
 ├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
 
-## Run locally
+## Installation and Setup
 
-1. Install Python 3.10 or later.
-2. Clone this repository:
-
-   ```bash
-   git clone https://github.com/k-keerthipriya/AI-Resume-Analyzer.git
-   cd AI-Resume-Analyzer
-   ```
-
-3. Create and activate a virtual environment (recommended):
-
-   **Windows**
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-   **macOS/Linux**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-4. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Start the app:
-
-   ```bash
-   streamlit run app.py
-   ```
-
-6. Open the local URL shown in your terminal and upload a resume. You can test with `sample_data/sample_resume.txt`.
-
-## Run tests
+### 1. Clone the repository
 
 ```bash
-pytest -q
+git clone https://github.com/k-keerthipriya/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
 ```
 
-## How matching works
+### 2. Create a virtual environment
 
-The application converts resume and job-description text into TF-IDF vectors and calculates cosine similarity. The resulting percentage is a text similarity indicator, not a probability of getting hired or an assessment of candidate quality.
+```bash
+python -m venv venv
+```
 
-Skills are identified using a small keyword list in `app.py`. Add or remove terms in `SKILLS` to customize the analyzer. The sample job dataset can be edited in `data/sample_jobs.csv`.
+### 3. Activate the environment
+
+**Windows:**
+
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in your terminal.
+
+Upload your resume to view extracted skills and recommended job roles. You can test the application using `sample_data/sample_resume.txt`.
+
+## How It Works
+
+1. The user uploads a resume.
+2. The application extracts text from the document.
+3. A predefined keyword list identifies relevant skills.
+4. Resume content is compared with sample job descriptions using keyword overlap.
+5. Job recommendations are ranked based on text similarity.
+6. Matching skills and skills to develop are displayed.
+
+**Note:** Match percentages are keyword-overlap indicators, not hiring probabilities.
+
+## Testing
+
+Run the tests using:
+
+```bash
+python -m pytest -q
+```
 
 ## Limitations
 
-- Scanned/image-only PDFs are not OCR-processed.
-- Skill detection is keyword-based and may miss synonyms or context.
-- The included jobs are sample data, not live vacancies.
-- Results are informational and should not be used as an automated hiring decision.
+- Scanned PDFs are not supported without OCR.
+- Skill detection depends on predefined keywords.
+- The matching algorithm uses basic keyword overlap.
+- The dataset contains sample jobs, not live vacancies.
+- Results are informational and should not be treated as automated hiring decisions.
 
-## Future improvements
+## Future Improvements
 
-- Add OCR for scanned resumes.
-- Use semantic embeddings for better matching.
-- Connect verified job listing sources.
-- Add resume feedback and downloadable reports.
+- Add OCR support for scanned resumes.
+- Improve matching using NLP and semantic embeddings.
+- Integrate verified job listing APIs.
+- Generate downloadable resume analysis reports.
+- Expand the technical skills database.
 
 ## License
 
-This project is available under the MIT License.
+This project is licensed under the MIT License.
+
