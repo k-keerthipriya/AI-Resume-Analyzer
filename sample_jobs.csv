@@ -1,0 +1,6 @@
+title,company,description,required_skills
+Python Developer,TechNova,"Build and maintain Python applications and REST APIs. Work with databases and version control.","python,sql,fastapi,git"
+Data Analyst,InsightWorks,"Analyze datasets, create reports and dashboards, and communicate business insights.","python,sql,pandas,excel,power bi,data analysis"
+Machine Learning Intern,NextGen AI,"Prepare datasets, train machine learning models, and evaluate model performance.","python,machine learning,pandas,numpy,scikit-learn"
+Cybersecurity Analyst,SecureNet,"Monitor security events, investigate threats, and support network security operations.","cybersecurity,network security,linux,python"
+Frontend Developer,PixelCraft,"Create responsive web interfaces and collaborate with backend developers.","javascript,html,css,git"

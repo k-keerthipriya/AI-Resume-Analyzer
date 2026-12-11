@@ -1,0 +1,4 @@
+SAMPLE RESUME
+Computer Science graduate with experience in Python projects and data analysis.
+Skills: Python, SQL, Pandas, NumPy, Scikit-learn, Machine Learning, FastAPI, Git.
+Built a document analysis application and a machine learning classification project.
