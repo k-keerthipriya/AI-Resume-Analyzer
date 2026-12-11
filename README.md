@@ -43,7 +43,7 @@ AI-Resume-Analyzer/
 2. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/AI-Resume-Analyzer.git
+   git clone https://github.com/k-keerthipriya/AI-Resume-Analyzer.git
    cd AI-Resume-Analyzer
    ```
 
